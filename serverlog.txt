@@ -1,0 +1,5 @@
+
+> tracewell-site@1.0.0 server
+> node --env-file=.env server/index.js
+
+Upload server on http://localhost:4000

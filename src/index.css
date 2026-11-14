@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Theme: "solder mask & copper"
+  - mask   = deep PCB green (brand surfaces, hero)
+  - copper = exposed-copper orange (primary actions)
+  Change the values below to re-theme the entire site.
+*/
+:root {
+  --radius: 0.625rem;
+  --background: #f5f8f7;
+  --foreground: #10201d;
+  --card: #ffffff;
+  --card-foreground: #10201d;
+  --popover: #ffffff;
+  --popover-foreground: #10201d;
+  --primary: #b4531a;
+  --primary-foreground: #ffffff;
+  --secondary: #e3efeb;
+  --secondary-foreground: #0b2a26;
+  --muted: #eaf0ee;
+  --muted-foreground: #4d625d;
+  --accent: #d9ebe5;
+  --accent-foreground: #0b2a26;
+  --destructive: #c0392b;
+  --border: #d5e1dd;
+  --input: #c6d6d1;
+  --ring: #b4531a;
+  --mask: #0b2a26;
+  --mask-foreground: #e8f3ef;
+  --copper: #e08a4a;
+  --chart-1: #b4531a;
+  --chart-2: #0f6b57;
+}
+
+.dark {
+  --background: #08171a;
+  --foreground: #e6f1ed;
+  --card: #0e2428;
+  --card-foreground: #e6f1ed;
+  --popover: #0e2428;
+  --popover-foreground: #e6f1ed;
+  --primary: #e08a4a;
+  --primary-foreground: #1b0e04;
+  --secondary: #153238;
+  --secondary-foreground: #e6f1ed;
+  --muted: #12292e;
+  --muted-foreground: #96b0a9;
+  --accent: #173a3a;
+  --accent-foreground: #e6f1ed;
+  --destructive: #ef6b5b;
+  --border: #1d3a3d;
+  --input: #244649;
+  --ring: #e08a4a;
+  --mask: #061312;
+  --mask-foreground: #e8f3ef;
+  --copper: #e9a066;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-mask: var(--mask);
+  --color-mask-foreground: var(--mask-foreground);
+  --color-copper: var(--copper);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  /* faint PCB-grid texture used on dark brand sections */
+  .bg-pcb-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--mask-foreground) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--mask-foreground) 6%, transparent) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+/* Hero trace animation: runs once on load, then the pads pulse gently */
+@keyframes trace-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pad-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-draw 2.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+.pad {
+  animation: pad-pulse 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .trace { animation: none; stroke-dashoffset: 0; }
+  .pad { animation: none; }
+}
