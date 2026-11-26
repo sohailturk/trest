@@ -1,45 +1,43 @@
 import { Link } from "react-router-dom"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import SectionHeading from "@/components/SectionHeading"
-import ServiceIcon from "@/components/ServiceIcon"
-import SmartImage from "@/components/SmartImage"
 import { services, totalCapabilities } from "@/data/services"
 
 export default function ServicesGrid() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-20 sm:py-28">
       <div className="container-x">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
-            title="Everything a hardware product needs"
-            description={`${services.length} disciplines and ${totalCapabilities} listed capabilities, so you do not have to coordinate separate vendors for the board, the code and the case.`}
+            eyebrow="Capabilities"
+            title="Thirteen disciplines, one engineering team."
+            description={`The work needed to take a product from brief to production, covering ${totalCapabilities} documented capabilities. Engage one discipline or the whole programme.`}
           />
-          <Link to="/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-            Full capability list <ArrowRight className="size-4" />
+          <Link to="/services" className="link-rule shrink-0">
+            All services
+            <ArrowRight className="size-3.5" />
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
+        <div className="mt-12 grid border-t border-border sm:grid-cols-2 sm:gap-x-12">
+          {services.map((s, i) => (
             <Link
               key={s.slug}
               to={`/services#${s.slug}`}
-              className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/60"
+              className="group flex gap-5 border-b border-border py-5 sm:py-6"
             >
-              <SmartImage
-                src={s.image}
-                alt=""
-                label={s.title}
-                className="aspect-[16/9] bg-muted"
-                imgClassName="transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="flex flex-1 flex-col p-5">
-                <span className="mb-3 grid size-9 place-items-center rounded-lg bg-secondary text-secondary-foreground">
-                  <ServiceIcon name={s.icon} className="size-5" />
+              <span className="w-6 shrink-0 pt-1 font-display text-sm tabular-nums text-copper/80">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-start justify-between gap-4">
+                  <h3 className="text-[1.15rem] leading-snug transition-colors group-hover:text-copper">
+                    {s.title}
+                  </h3>
+                  <ArrowUpRight className="mt-1 size-4 shrink-0 -translate-x-1 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                 </span>
-                <h3 className="text-lg font-semibold leading-snug">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
-              </div>
+                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{s.summary}</p>
+              </span>
             </Link>
           ))}
         </div>

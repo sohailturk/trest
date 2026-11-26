@@ -1,36 +1,42 @@
+import { Link } from "react-router-dom"
+import { ArrowRight } from "lucide-react"
 import SectionHeading from "@/components/SectionHeading"
-import SmartImage from "@/components/SmartImage"
 import { processSteps } from "@/data/services"
 
 export default function Process() {
   return (
-    <section className="bg-mask py-20 text-mask-foreground sm:py-24">
-      <div className="container-x grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <section className="bg-mask py-20 text-mask-foreground sm:py-28">
+      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
           <SectionHeading
             light
-            title="How a project runs"
+            eyebrow="Process"
+            title="How a project runs."
             description="Five stages, each ending in something you can review. You always know what has been built and what comes next."
           />
-          <SmartImage
-            src="/images/bench-testing.jpg"
-            alt="Two engineers testing a prototype on a lab bench"
-            className="mt-10 hidden aspect-[4/3] rounded-xl border border-white/15 lg:block"
-          />
+          <Link
+            to="/contact"
+            className="mt-8 inline-flex items-center gap-2 border-b border-white/25 pb-1 text-sm font-medium transition-colors hover:border-white/70"
+          >
+            Discuss a project
+            <ArrowRight className="size-3.5" />
+          </Link>
         </div>
 
-        <ol className="space-y-0 lg:col-span-7">
+        <ol className="border-t border-white/15 lg:col-span-8">
           {processSteps.map((step, i) => (
-            <li key={step.title} className="relative flex gap-5 pb-10 last:pb-0">
-              {i < processSteps.length - 1 && (
-                <span className="absolute left-[19px] top-10 h-[calc(100%-2.5rem)] w-px bg-copper/40" aria-hidden="true" />
-              )}
-              <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-copper bg-mask font-display text-sm font-semibold text-copper">
-                {i + 1}
+            <li
+              key={step.title}
+              className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-white/15 py-6 sm:grid-cols-[4rem_1fr] sm:gap-8 sm:py-7"
+            >
+              <span className="font-display text-xl tabular-nums text-copper">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <div>
-                <h3 className="text-xl font-semibold">{step.title}</h3>
-                <p className="mt-1.5 max-w-lg leading-relaxed text-mask-foreground/75">{step.text}</p>
+              <div className="sm:grid sm:grid-cols-12 sm:gap-6">
+                <h3 className="font-display text-xl leading-snug sm:col-span-4">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-mask-foreground/60 sm:col-span-8 sm:mt-0.5">
+                  {step.text}
+                </p>
               </div>
             </li>
           ))}

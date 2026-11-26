@@ -9,16 +9,21 @@ export default function FeaturedProjects() {
   const items = featured.length ? featured : seedProjects.slice(0, 3)
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-20 sm:py-28">
       <div className="container-x">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading title="Recent work" description="A selection of products we have taken from brief to working hardware." />
-          <Link to="/projects" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-            All projects <ArrowRight className="size-4" />
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="Selected work"
+            title="Products taken from brief to hardware."
+            description="A selection of recent programmes across industrial, power and connected products."
+          />
+          <Link to="/projects" className="link-rule shrink-0">
+            All projects
+            <ArrowRight className="size-3.5" />
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => <ProjectCard key={p.id} project={p} />)}
         </div>
 

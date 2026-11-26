@@ -1,39 +1,62 @@
-import { Mail, MapPin, Phone, Clock } from "lucide-react"
 import InquiryForm from "@/components/InquiryForm"
 import { siteConfig } from "@/config/site"
 
+const rows = [
+  { label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+  { label: "Phone", value: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/\s/g, "")}` },
+  { label: "Office", value: siteConfig.address },
+  { label: "Hours", value: siteConfig.hours },
+]
+
 export default function Contact() {
-  const rows = [
-    { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
-    { icon: Phone, label: "Phone", value: siteConfig.phone },
-    { icon: MapPin, label: "Office", value: siteConfig.address },
-    { icon: Clock, label: "Hours", value: siteConfig.hours },
-  ]
   return (
     <>
-      <section className="relative overflow-hidden bg-mask py-16 text-mask-foreground sm:py-20">
-        <div className="bg-pcb-grid absolute inset-0" aria-hidden="true" />
-        <div className="container-x relative">
-          <h1 className="text-4xl font-semibold sm:text-5xl">Start a project</h1>
-          <p className="mt-5 max-w-2xl text-lg text-mask-foreground/80">Tell us what you want to build. The more detail you share, the more useful our first reply.</p>
+      <section className="border-b border-border/70">
+        <div className="container-x pb-12 pt-14 sm:pb-16 sm:pt-20">
+          <p className="eyebrow flex items-center gap-2.5">
+            <span className="size-1 shrink-0 bg-copper" aria-hidden="true" />
+            Contact
+          </p>
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <h1 className="text-5xl leading-[0.95] tracking-[-0.025em] sm:text-6xl lg:col-span-7 lg:text-7xl">
+              Start a project
+            </h1>
+            <p className="max-w-md text-[15px] leading-7 text-muted-foreground lg:col-span-5">
+              Tell us what you are building, the interfaces involved and when you need it. We
+              reply with an approach and the next step.
+            </p>
+          </div>
         </div>
       </section>
 
-      <div className="container-x grid gap-10 py-14 lg:grid-cols-12">
-        <div className="lg:col-span-7"><InquiryForm /></div>
-        <aside className="lg:col-span-5">
-          <h2 className="text-xl font-semibold">Contact details</h2>
-          <ul className="mt-6 space-y-5">
-            {rows.map(({ icon: Icon, label, value, href }) => (
-              <li key={label} className="flex gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary text-secondary-foreground"><Icon className="size-5" /></span>
-                <div>
-                  <p className="text-sm text-muted-foreground">{label}</p>
-                  {href ? <a href={href} className="font-medium hover:text-primary">{value}</a> : <p className="font-medium">{value}</p>}
-                </div>
-              </li>
+      <div className="container-x grid gap-12 py-14 sm:py-16 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          <InquiryForm />
+        </div>
+
+        <aside className="lg:col-span-4 lg:col-start-9">
+          <p className="eyebrow">Direct</p>
+          <dl className="mt-5 border-t border-border">
+            {rows.map(({ label, value, href }) => (
+              <div key={label} className="border-b border-border py-4">
+                <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  {label}
+                </dt>
+                <dd className="mt-1.5 text-sm">
+                  {href ? (
+                    <a href={href} className="transition-colors hover:text-copper">{value}</a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          <p className="mt-8 max-w-xs text-sm leading-6 text-muted-foreground">
+            For project enquiries, include the product, target volume and timeline. If you already
+            have schematics or a specification, mention it in the brief.
+          </p>
         </aside>
       </div>
     </>

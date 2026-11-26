@@ -3,69 +3,76 @@ import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import SmartImage from "@/components/SmartImage"
 import { siteConfig } from "@/config/site"
+import { services, totalCapabilities } from "@/data/services"
 
-/* Copper traces that route in once on load, ending at pads near the photo. */
-function Traces() {
-  const paths = [
-    { d: "M0 120H210L250 160H520L560 200H760", delay: "0.2s" },
-    { d: "M0 300H140L190 350H430L470 310H760", delay: "0.6s" },
-    { d: "M0 470H260L310 420H600L640 460H760", delay: "1s" },
-    { d: "M120 700V560L170 510H380", delay: "1.4s" },
-  ]
-  const pads = [[760, 200], [760, 310], [760, 460], [380, 510]]
-  return (
-    <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="var(--copper)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.55">
-        {paths.map((p, i) => (
-          <path key={i} d={p.d} pathLength="1" className="trace" style={{ "--delay": p.delay }} />
-        ))}
-      </g>
-      <g fill="var(--copper)">
-        {pads.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="6" className="pad" style={{ "--delay": `${2.2 + i * 0.3}s` }} />
-        ))}
-      </g>
-    </svg>
-  )
-}
+const facts = [
+  { value: services.length, label: "Engineering disciplines" },
+  { value: totalCapabilities, label: "Documented capabilities" },
+  { value: 5, label: "Project stages" },
+  { value: 3, label: "Validation gates" },
+]
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-mask text-mask-foreground">
-      <div className="bg-pcb-grid absolute inset-0 -z-10" aria-hidden="true" />
-      <Traces />
+    <section className="border-b border-border/70">
+      <div className="container-x pb-10 pt-14 sm:pb-12 sm:pt-20 lg:pt-24">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-8">
+            <p className="eyebrow flex items-center gap-2.5">
+              <span className="size-1 shrink-0 bg-copper" aria-hidden="true" />
+              {siteConfig.address} · Embedded engineering
+            </p>
+            <h1 className="mt-7 text-balance text-[2.9rem] leading-[0.98] tracking-[-0.025em] sm:text-6xl lg:text-[3.7rem] xl:text-[4.4rem]">
+              Embedded products, engineered end to end.
+            </h1>
+          </div>
 
-      <div className="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-28">
-        <div className="lg:col-span-7">
-          <h1 className="text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
-            Your embedded product, from schematic to production.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-mask-foreground/80">
-            {siteConfig.name} designs the board, writes the firmware and engineers the enclosure, then helps you build it. Send us a brief and we will tell you what it takes.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/contact">Start a project <ArrowRight /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-white/25 bg-transparent text-mask-foreground hover:bg-white/10 hover:text-mask-foreground dark:bg-transparent dark:hover:bg-white/10">
-              <Link to="/projects">See our work</Link>
-            </Button>
+          <div className="flex flex-col justify-end lg:col-span-4">
+            <p className="max-w-md text-[15px] leading-7 text-muted-foreground">
+              {siteConfig.name} designs the electronics, firmware and enclosures behind working
+              products, then supports them through validation and production.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button asChild size="lg" className="h-11 px-5">
+                <Link to="/contact">
+                  Start a project
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <Link to="/projects" className="link-rule">
+                Selected work
+                <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+      <div className="container-x">
+        <figure className="relative overflow-hidden rounded-sm border border-border bg-muted">
           <SmartImage
-            src="/images/pcb-traces.jpg"
-            alt="Close-up of a green printed circuit board with copper traces"
+            src="/images/lab-overview.jpg"
+            alt="Engineers assembling and testing circuit boards at the Tracewell lab bench"
             loading="eager"
-            className="aspect-[4/5] rounded-2xl border border-white/15 shadow-2xl shadow-black/40"
+            className="aspect-[16/10] sm:aspect-[2/1] lg:aspect-[2.35/1]"
           />
-          <SmartImage
-            src="/images/board-probing.jpg"
-            alt="Engineer probing a board on the test bench"
-            loading="eager"
-            className="absolute -bottom-6 -left-4 w-40 rounded-xl border-4 border-mask shadow-xl sm:-left-8 sm:w-56 aspect-[4/3]"
-          />
+          <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/65 via-black/20 to-transparent px-5 pb-4 pt-16 text-[10px] uppercase tracking-[0.16em] text-white/85">
+            <span>Tracewell lab — Islamabad</span>
+            <span className="hidden sm:block">Hardware / Firmware / Mechanics</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="container-x">
+        <div className="mt-10 grid grid-cols-2 gap-y-8 border-t border-border py-8 sm:grid-cols-4 sm:divide-x sm:divide-border">
+          {facts.map((f) => (
+            <div key={f.label} className="sm:px-8 sm:first:pl-0 sm:last:pr-0">
+              <p className="font-display text-[1.75rem] leading-none">{f.value}</p>
+              <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                {f.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -2,9 +2,9 @@
 export const siteConfig = {
   name: "Tracewell",
   legalName: "Tracewell Engineering",
-  tagline: "Embedded software and electronics hardware, built end to end.",
+  tagline: "Embedded hardware, firmware and mechanical engineering.",
   description:
-    "We design, prototype and build embedded products for clients: schematics, PCBs, firmware, enclosures and production support.",
+    "An embedded engineering firm. We design electronics, firmware and enclosures for industrial and commercial products, and support them through validation and production.",
   email: "hello@tracewell.example",
   phone: "+92 300 0000000",
   address: "Islamabad, Pakistan",
@@ -19,7 +19,7 @@ export const navLinks = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
-  { to: "/contact", label: "Start a project" },
+  { to: "/contact", label: "Contact" },
 ]
 
 export const projectCategories = [

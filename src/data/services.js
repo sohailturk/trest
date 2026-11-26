@@ -212,10 +212,10 @@ export const toolGroups = [
 ]
 
 export const processSteps = [
-  { title: "Brief & feasibility", text: "We review your requirements, check what is technically and commercially realistic, and agree scope." },
-  { title: "Design", text: "Architecture, schematics, PCB layout, firmware plan and enclosure concept, reviewed before anything is built." },
+  { title: "Brief & feasibility", text: "We review the requirement, check what is technically and commercially realistic, and agree scope." },
+  { title: "Design", text: "Architecture, schematics, PCB layout, firmware plan and enclosure concept. Reviewed before anything is built." },
   { title: "Prototype", text: "Boards are fabricated and assembled, firmware is brought up on real hardware, and the enclosure is printed or machined." },
-  { title: "Validate", text: "EVT, DVT and PVT testing against the spec, with fixes fed back into the design." },
+  { title: "Validate", text: "EVT, DVT and PVT testing against the specification, with fixes fed back into the design." },
   { title: "Handover & production", text: "Documentation, test fixtures and manufacturing support so the product can be built repeatably." },
 ]
 

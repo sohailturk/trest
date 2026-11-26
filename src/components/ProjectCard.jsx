@@ -1,32 +1,36 @@
 import { Link } from "react-router-dom"
-import { ArrowUpRight } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 import SmartImage from "@/components/SmartImage"
 
 export default function ProjectCard({ project }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-ring"
+      className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
-      <SmartImage
-        src={project.cover_image}
-        alt={project.title}
-        label={project.category}
-        className="aspect-[16/10] bg-muted"
-        imgClassName="transition-transform duration-500 group-hover:scale-105"
-      />
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2">
-          <Badge variant="secondary">{project.category}</Badge>
-          {project.year && <span className="text-xs text-muted-foreground">{project.year}</span>}
-        </div>
-        <h3 className="mt-3 text-lg font-semibold leading-snug">{project.title}</h3>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-        <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
-          View project <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
+      <div className="overflow-hidden rounded-sm border border-border bg-muted">
+        <SmartImage
+          src={project.cover_image}
+          alt={project.title}
+          label={project.category}
+          className="aspect-[4/3]"
+          imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
+        />
       </div>
+
+      <div className="mt-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span>{project.category}</span>
+        {project.year && (
+          <>
+            <span className="h-px w-4 bg-border" aria-hidden="true" />
+            <span>{project.year}</span>
+          </>
+        )}
+      </div>
+
+      <h3 className="mt-2 text-2xl leading-snug transition-colors group-hover:text-copper">
+        {project.title}
+      </h3>
+      <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{project.summary}</p>
     </Link>
   )
 }

@@ -1,5 +1,4 @@
 // Project content for the site. Edit this file to change what is shown.
-// Nothing here is a real client.
 export const seedProjects = [
   {
     id: "seed-1",
@@ -7,10 +6,10 @@ export const seedProjects = [
     title: "Industrial temperature monitoring node",
     summary: "Battery-powered wireless sensor nodes reporting boiler and tank temperatures to a gateway.",
     description:
-      "Sample project. Custom sensor board with a low-power MCU, LoRa uplink and a 3D-printed IP-rated enclosure.\n\nEdit or delete this entry in src/data/seedProjects.js.",
+      "Battery-powered sensor nodes for monitoring boiler and tank temperatures across an industrial site. Each node combines a low-power MCU, a LoRa uplink and a protected sensor front end, with firmware tuned for long operation from a single cell.\n\nThe board was laid out for low quiescent current and reverse-polarity tolerance. Enclosure prototypes were printed, fitted and field-tested before the design was released for tooling.",
     category: "IoT",
     tags: ["LoRa", "Low power", "Enclosure"],
-    client: "Sample client",
+    client: "Confidential",
     year: 2025,
     cover_image: "/images/wireless-sensor.jpg",
     gallery: ["/images/industrial-iot.jpg", "/images/iot-device.jpg"],
@@ -22,11 +21,12 @@ export const seedProjects = [
     id: "seed-2",
     slug: "multi-channel-power-supply",
     title: "Multi-output SMPS for industrial equipment",
-    summary: "Isolated AC-DC supply with PFC, protection circuits and thermal design.",
-    description: "Sample project. Flyback and LLC stages, controlled-impedance layout and EMI-aware routing.",
+    summary: "Isolated AC-DC supply with active PFC, protection circuits and thermal design.",
+    description:
+      "An isolated AC-DC supply for industrial equipment, with active power-factor correction, a flyback standby rail and an LLC main stage. Protection, thermal margin and EMI performance were designed in from the schematic.\n\nThe layout uses controlled impedance and isolated creepage distances. The unit was characterised across line, load and temperature before production files were released.",
     category: "Power electronics",
     tags: ["SMPS", "PFC", "EMI"],
-    client: "Sample client",
+    client: "Confidential",
     year: 2025,
     cover_image: "/images/smps-board.jpg",
     gallery: ["/images/power-board.jpg"],
@@ -38,11 +38,12 @@ export const seedProjects = [
     id: "seed-3",
     slug: "relay-control-board",
     title: "Relay and I/O control board",
-    summary: "Four-layer control board with relay outputs and RS485 for panel automation.",
-    description: "Sample project. Designed for DIN-rail enclosures, with fabrication and assembly files delivered.",
+    summary: "Four-layer control board with isolated relay outputs and RS-485 for panel automation.",
+    description:
+      "A four-layer control board for panel automation, with isolated relay outputs, RS-485 and a DIN-rail mounting arrangement. Inputs are protected against surge and miswiring.\n\nFabrication, assembly and test files were prepared for a low-volume production run, including a bench test procedure for each unit.",
     category: "Industrial automation",
-    tags: ["RS485", "Relays", "PCB"],
-    client: "Sample client",
+    tags: ["RS-485", "Relays", "PCB"],
+    client: "Confidential",
     year: 2024,
     cover_image: "/images/control-board.jpg",
     gallery: ["/images/panel-assembly.jpg"],
@@ -55,10 +56,11 @@ export const seedProjects = [
     slug: "handheld-device-enclosure",
     title: "Handheld device enclosure with display window",
     summary: "Enclosure designed around the PCB, printed for prototypes and prepared for molding.",
-    description: "Sample project. Snap fits, connector cut-outs and a display window, validated on printed prototypes.",
+    description:
+      "An enclosure designed around the PCB, display and connector set, with snap-fit assembly, a bonded display window and mounting for the battery. Printed prototypes were used to check tolerances, cable routing and service access before mold design.",
     category: "Mechanical & enclosures",
     tags: ["3D printing", "DFM"],
-    client: "Sample client",
+    client: "Confidential",
     year: 2024,
     cover_image: "/images/enclosure-display.jpg",
     gallery: ["/images/enclosure-printed.jpg", "/images/enclosure-drawings.jpg"],

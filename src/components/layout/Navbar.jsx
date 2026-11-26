@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, NavLink } from "react-router-dom"
-import { Menu } from "lucide-react"
+import { ArrowUpRight, Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet"
 import ThemeToggle from "@/components/ThemeToggle"
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 
 const linkClass = ({ isActive }) =>
   cn(
-    "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-foreground",
+    "text-sm transition-colors hover:text-foreground",
     isActive ? "text-foreground" : "text-muted-foreground"
   )
 
@@ -19,11 +19,13 @@ export default function Navbar() {
   const links = navLinks.filter((l) => l.to !== "/contact")
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link to="/" aria-label="Home"><Logo /></Link>
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+        <Link to="/" aria-label="Home" className="text-foreground">
+          <Logo />
+        </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === "/"} className={linkClass}>
               {l.label}
@@ -31,10 +33,13 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <ThemeToggle />
-          <Button asChild className="hidden sm:inline-flex">
-            <Link to="/contact">Start a project</Link>
+          <Button asChild size="sm" className="ml-1 hidden h-9 px-4 sm:inline-flex">
+            <Link to="/contact">
+              Start a project
+              <ArrowUpRight className="size-3.5" />
+            </Link>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -47,16 +52,25 @@ export default function Navbar() {
               <SheetHeader>
                 <SheetTitle><Logo /></SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
+              <nav className="flex flex-col px-4" aria-label="Mobile">
                 {links.map((l) => (
                   <SheetClose asChild key={l.to}>
-                    <NavLink to={l.to} end={l.to === "/"} className={({ isActive }) => cn(linkClass({ isActive }), "py-3 text-base")}>
+                    <NavLink
+                      to={l.to}
+                      end={l.to === "/"}
+                      className={({ isActive }) =>
+                        cn(
+                          "border-b border-border/70 py-4 font-display text-xl transition-colors",
+                          isActive ? "text-foreground" : "text-muted-foreground"
+                        )
+                      }
+                    >
                       {l.label}
                     </NavLink>
                   </SheetClose>
                 ))}
                 <SheetClose asChild>
-                  <Button asChild className="mt-4">
+                  <Button asChild className="mt-6">
                     <Link to="/contact">Start a project</Link>
                   </Button>
                 </SheetClose>
